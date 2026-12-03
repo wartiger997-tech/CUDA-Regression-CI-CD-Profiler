@@ -1,0 +1,8 @@
+gpu-prof has been deployed.
+
+Service: {{ .Release.Name }}-gpu-prof:{{ .Values.service.port }}
+Health:  /health
+Docs:    /docs
+Metrics: /metrics
+{{ if .Values.ingress.enabled }}Ingress: https://{{ .Values.ingress.host }}{{ end }}
+{{ if not .Values.apiKey }}Warning: API key authentication is disabled.{{ end }}

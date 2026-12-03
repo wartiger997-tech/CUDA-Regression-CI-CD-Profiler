@@ -1,0 +1,29 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      GPU_PROF_UPLOAD_LIMIT_MB: "1024"
+      GPU_PROF_TRACE_STORE_TTL_SECONDS: "3600"
+      GPU_PROF_CORS_ORIGINS: "http://localhost:3000,http://127.0.0.1:3000"
+    # Uncomment on a host with the NVIDIA container toolkit:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE_URL: "http://localhost:8000"
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_BASE_URL: "http://localhost:8000"
+    depends_on:
+      - api

@@ -1,0 +1,14 @@
+[
+  {
+    "parse_seconds": 4.5342,
+    "analyze_seconds": 0.3647,
+    "total_seconds": 4.8989,
+    "rss_delta_mb": 51.04,
+    "events": 310673,
+    "kernels": 5,
+    "timeline": 4000,
+    "size_mb": 50,
+    "iteration": 1,
+    "file_mb": 50.1
+  }
+]

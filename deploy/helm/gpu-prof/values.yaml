@@ -1,0 +1,45 @@
+replicaCount: 2
+
+image:
+  repository: gpu-ci-profiler
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8000
+
+ingress:
+  enabled: false
+  className: nginx
+  host: gpu-prof.example.com
+  tls: []
+
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: "2"
+    memory: 2Gi
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 8
+  targetCPUUtilizationPercentage: 70
+
+env:
+  GPU_PROF_UPLOAD_LIMIT_MB: "1024"
+  GPU_PROF_TRACE_STORE_TTL_SECONDS: "3600"
+  GPU_PROF_TRACE_STORE_MAX: "100"
+  GPU_PROF_STORE_BACKEND: memory
+  GPU_PROF_CORS_ORIGINS: "https://gpu-prof.example.com"
+
+# Set apiKey to enable API-key protection.
+apiKey: ""
+
+podAnnotations: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}

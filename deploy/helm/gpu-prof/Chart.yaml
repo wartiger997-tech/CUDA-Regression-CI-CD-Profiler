@@ -1,0 +1,9 @@
+apiVersion: v2
+name: gpu-prof
+description: PyTorch/CUDA Performance & CI Regression Profiler API
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords: ["cuda", "pytorch", "profiler", "ci"]
+maintainers:
+  - name: CUDA Regression CI/CD Profiler contributors
